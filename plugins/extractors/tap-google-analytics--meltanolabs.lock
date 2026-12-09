@@ -1,0 +1,173 @@
+{
+  "plugin_type": "extractors",
+  "name": "tap-google-analytics",
+  "namespace": "tap_google_analytics",
+  "variant": "meltanolabs",
+  "label": "Google Analytics",
+  "repo": "https://github.com/MeltanoLabs/tap-google-analytics",
+  "pip_url": "git+https://github.com/MeltanoLabs/tap-google-analytics.git@v0.2.0",
+  "description": "Meltano Tap Google Analytics is a Singer tap for extracting Google Analytics 4 (GA4)\ndata into Meltano Cloud for reporting, modelling, and downstream analysis.\n\nIt helps you collect website and app performance data from Google Analytics in a\nrepeatable pipeline so you can analyse traffic, engagement, locations, devices,\npages, and revenue-related activity alongside data from your other business systems.\n\nUse this connector when you want to:\n\n- centralise Google Analytics data in your warehouse\n- build dashboards and reports on website performance\n- track traffic sources, user behaviour, and engagement trends over time\n- combine analytics data with advertising, CRM, sales, or product data\n- customise the extracted reports using your own stream definitions\n\n## Setup\n\nIn [Google Analytics](https://analytics.google.com/):\n1. Select the property you want to extract data for\n1. Go to \"Admin\" -> \"Property\" -> \"Property details\"\n1. Copy the \"PROPERTY ID\"\n\nIn Meltano Cloud:\n1. Login and connect with your Google account\n1. Enter the property ID\n1. Choose a start date for extraction\n\n## Streams\n\nThe tap provides the following default streams:\n\n### `website_overview`\n\nOverview of the website performance.\n\n#### Properties\n\nName | Description\n--- | ---\n`date` | Dimension. The reporting date for the row.\n`activeUsers` | Metric. The number of active users.\n`newUsers` | Metric. The number of first-time users.\n`sessions` | Metric. The number of sessions recorded.\n`sessionsPerUser` | Metric. The average number of sessions per user.\n`averageSessionDuration` | Metric. The average duration of sessions.\n`screenPageViews` | Metric. The total number of page or screen views.\n`screenPageViewsPerSession` | Metric. The average number of page or screen views per session.\n`bounceRate` | Metric. The percentage of sessions that were not engaged.\n`engagementRate` | Metric. The percentage of engaged sessions.\n\n### `traffic_sources`\n\nWhere website traffic originates from.\n\n#### Properties\n\nName | Description\n--- | ---\n`date` | Dimension. The reporting date for the row.\n`source` | Dimension. The source that sent traffic, such as a website or referrer.\n`medium` | Dimension. The marketing medium for the traffic source, such as organic, referral, or cpc.\n`sourcePlatform` | Dimension. The platform associated with the traffic source.\n`activeUsers` | Metric. The number of active users.\n`sessions` | Metric. The number of sessions recorded.\n`sessionsPerUser` | Metric. The average number of sessions per user.\n`bounceRate` | Metric. The percentage of sessions that were not engaged.\n`engagementRate` | Metric. The percentage of engaged sessions.\n\n### `locations`\n\nWebsite activity by country, region, and city.\n\n#### Properties\n\nName | Description\n--- | ---\n`date` | Dimension. The reporting date for the row.\n`country` | Dimension. The country where the activity originated.\n`countryId` | Dimension. The Google Analytics identifier for the country.\n`region` | Dimension. The region or state where the activity originated.\n`city` | Dimension. The city where the activity originated.\n`cityId` | Dimension. The Google Analytics identifier for the city.\n`activeUsers` | Metric. The number of active users.\n`newUsers` | Metric. The number of first-time users.\n`sessions` | Metric. The number of sessions recorded.\n`sessionsPerUser` | Metric. The average number of sessions per user.\n`averageSessionDuration` | Metric. The average duration of sessions.\n`screenPageViews` | Metric. The total number of page or screen views.\n`screenPageViewsPerSession` | Metric. The average number of page or screen views per session.\n`bounceRate` | Metric. The percentage of sessions that were not engaged.\n`engagementRate` | Metric. The percentage of engaged sessions.\n\n### `four_weekly_active_users`\n\nActive users measured over a rolling 28 day period.\n\n#### Properties\n\nName | Description\n--- | ---\n`date` | Dimension. The reporting date for the row.\n`active28DayUsers` | Metric. The number of active users over the last 28 days.\n\n### `weekly_active_users`\n\nActive users measured over a rolling 7 day period.\n\n#### Properties\n\nName | Description\n--- | ---\n`date` | Dimension. The reporting date for the row.\n`active7DayUsers` | Metric. The number of active users over the last 7 days.\n\n### `daily_active_users`\n\nActive users measured over a rolling 1 day period.\n\n#### Properties\n\nName | Description\n--- | ---\n`date` | Dimension. The reporting date for the row.\n`active1DayUsers` | Metric. The number of active users over the last 1 day.\n\n### `devices`\n\nWebsite activity by device, operating system, and browser.\n\n#### Properties\n\nName | Description\n--- | ---\n`date` | Dimension. The reporting date for the row.\n`deviceCategory` | Dimension. The type of device used, such as desktop, tablet, or mobile.\n`deviceModel` | Dimension. The model of device used by the visitor.\n`operatingSystem` | Dimension. The operating system used by the visitor.\n`browser` | Dimension. The browser used by the visitor.\n`activeUsers` | Metric. The number of active users.\n`newUsers` | Metric. The number of first-time users.\n`sessions` | Metric. The number of sessions recorded.\n`sessionsPerUser` | Metric. The average number of sessions per user.\n`averageSessionDuration` | Metric. The average duration of sessions.\n`screenPageViews` | Metric. The total number of page or screen views.\n`screenPageViewsPerSession` | Metric. The average number of page or screen views per session.\n`bounceRate` | Metric. The percentage of sessions that were not engaged.\n`engagementRate` | Metric. The percentage of engaged sessions.\n\n### `transactions`\n\nRevenue and transaction performance overview.\n\n#### Properties\n\nName | Description\n--- | ---\n`date` | Dimension. The reporting date for the row.\n`activeUsers` | Metric. The number of active users.\n`averageRevenuePerUser` | Metric. The average revenue generated per user.\n`newUsers` | Metric. The number of first-time users.\n`purchaseRevenue` | Metric. The revenue generated from purchases.\n`sessions` | Metric. The number of sessions recorded.\n`totalRevenue` | Metric. The total revenue attributed in the report.\n`transactions` | Metric. The number of completed transactions.\n\n### `pages`\n\nPage-level traffic and engagement performance.\n\n#### Properties\n\nName | Description\n--- | ---\n`date` | Dimension. The reporting date for the row.\n`hostName` | Dimension. The hostname where the page was viewed.\n`pagePath` | Dimension. The path portion of the viewed page URL.\n`sessionMedium` | Dimension. The session-level marketing medium.\n`sessionSource` | Dimension. The session-level traffic source.\n`activeUsers` | Metric. The number of active users.\n`bounceRate` | Metric. The percentage of sessions that were not engaged.\n`engagedSessions` | Metric. The number of engaged sessions.\n`engagementRate` | Metric. The percentage of engaged sessions.\n`eventCount` | Metric. The total number of tracked events.\n`screenPageViews` | Metric. The total number of page or screen views.\n`screenPageViewsPerUser` | Metric. The average number of page or screen views per user.\n`screenPageViewsPerSession` | Metric. The average number of page or screen views per session.\n`userEngagementDuration` | Metric. The amount of time users were actively engaged.\n\n## Custom Streams\n\nThe tap also supports custom streams. When custom stream definitions are specified,\nthey override all default streams.",
+  "logo_url": "/assets/images/datasource/tap-google-analytics.svg",
+  "capabilities": [
+    "about",
+    "catalog",
+    "discover",
+    "schema-flattening",
+    "start-date",
+    "state",
+    "stream-maps"
+  ],
+  "settings": [
+    {
+      "name": "oauth_credentials.authorization_url",
+      "kind": "string",
+      "value": "https://accounts.google.com/o/oauth2/v2/auth",
+      "hidden": true,
+      "sensitive": true,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "oauth_credentials.scope",
+      "kind": "string",
+      "value": "https://www.googleapis.com/auth/analytics.readonly",
+      "hidden": true,
+      "sensitive": false,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "oauth_credentials.access_token",
+      "kind": "string",
+      "label": "OAuth Credentials Access Token",
+      "description": "Google Analytics Access Token",
+      "hidden": true,
+      "sensitive": true,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "oauth_credentials.refresh_token",
+      "kind": "string",
+      "label": "OAuth Credentials Refresh Token",
+      "description": "Google Analytics Refresh Token",
+      "hidden": true,
+      "sensitive": true,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "oauth_credentials.refresh_proxy_url",
+      "kind": "string",
+      "label": "OAuth Credentials Refresh Proxy URL",
+      "description": "Google Analytics Refresh Proxy URL. If your refresh token needs to be refreshed through a proxy, you can provide the URL here.",
+      "hidden": true,
+      "sensitive": true,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "oauth_credentials.refresh_proxy_url_auth",
+      "kind": "string",
+      "label": "OAuth Credentials Refresh Proxy URL Auth",
+      "description": "Google Analytics Refresh Proxy URL Auth. If your refresh token needs to be refreshed through a proxy, you can provide the URL here.",
+      "hidden": true,
+      "sensitive": true,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "property_id",
+      "kind": "string",
+      "label": "Property ID",
+      "description": "Google Analytics Property ID.\n\nTo find this in Google Analytics:\n\n1. Log in to the Analytics dashboard\n1. Select the property\n1. Go to \"Admin\"\n1. Under \"Property\", open \"Property details\"\n1. Copy the \"Property ID\"",
+      "hidden": false,
+      "sensitive": false,
+      "required": "true",
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "start_date",
+      "kind": "date_iso8601",
+      "label": "Start Date",
+      "description": "The earliest record date to sync",
+      "hidden": false,
+      "sensitive": false,
+      "required": "true",
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "reports",
+      "kind": "string",
+      "label": "Report definitions file",
+      "description": "Google Analytics Reports Definition.\nThe tap uses the [default reports definition](https://github.com/MeltanoLabs/tap-google-analytics/blob/main/tap_google_analytics/defaults/default_report_definition.json)\nif this field is not provided.\nA project-relative path to JSON file with the definition of the reports to be generated.\n\nSee <https://ga-dev-tools.google/ga4/dimensions-metrics-explorer/> for valid dimensions and metrics.\n\nThe JSON structure expected is as follows:\n\n```json\n[\n  { \"name\" : \"name of stream to be used\",\n    \"dimensions\" :\n    [\n      \"Google Analytics Dimension\",\n      \"Another Google Analytics Dimension\",\n      // ... up to 7 dimensions per stream ...\n    ],\n    \"metrics\" :\n    [\n      \"Google Analytics Metric\",\n      \"Another Google Analytics Metric\",\n      // ... up to 10 metrics per stream ...\n    ]\n  },\n  // ... as many streams / reports as the user wants ...\n]\n```\n\nFor example, if you want to extract user stats per day in a `users_per_day` stream and session stats per day and country in a `sessions_per_country_day` stream:\n\n```json\n[\n  { \"name\" : \"users_per_day\",\n    \"dimensions\" :\n    [\n      \"date\"\n    ],\n    \"metrics\" :\n    [\n      \"newUsers\",\n      \"active1DayUsers\"\n    ]\n  },\n  { \"name\" : \"sessions_per_country_day\",\n    \"dimensions\" :\n    [\n      \"date\",\n      \"country\"\n    ],\n    \"metrics\" :\n    [\n      \"sessions\",\n      \"sessionsPerUser\",\n      \"avgSessionDuration\"\n    ]\n  }\n]\n```\n",
+      "placeholder": "Ex. my_report_definition.json",
+      "hidden": false,
+      "sensitive": false,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "reports_list",
+      "kind": "array",
+      "label": "Report definitions list",
+      "description": "A list of report definitions to be generated directly in the config.\nEach object in the list defines a report/stream to extract, including the stream name,\nthe Google Analytics dimensions, and the metrics to request.\n\nThe JSON structure expected is as follows:\n\n```json\n[\n  {\n    \"name\": \"name of stream to be used\",\n    \"dimensions\": [\n      \"Google Analytics Dimension\",\n      \"Another Google Analytics Dimension\"\n      // ... up to 7 dimensions per stream ...\n    ],\n    \"metrics\": [\n      \"Google Analytics Metric\",\n      \"Another Google Analytics Metric\"\n      // ... up to 10 metrics per stream ...\n    ]\n  }\n  // ... as many streams / reports as the user wants ...\n]\n```\n\nFor example, you can define multiple reports inline like this:\n\n```json\n[\n  {\n    \"name\": \"traffic_overview\",\n    \"dimensions\": [\"date\", \"country\"],\n    \"metrics\": [\"activeUsers\", \"sessions\"]\n  },\n  {\n    \"name\": \"device_analysis\",\n    \"dimensions\": [\"date\", \"deviceCategory\"],\n    \"metrics\": [\"activeUsers\", \"engagedSessions\", \"engagementRate\"]\n  },\n  {\n    \"name\": \"traffic_source_analysis\",\n    \"dimensions\": [\"date\", \"sessionSource\", \"sessionMedium\"],\n    \"metrics\": [\"activeUsers\", \"sessions\", \"eventCount\"]\n  },\n  {\n    \"name\": \"top_pages\",\n    \"dimensions\": [\"date\", \"pagePath\"],\n    \"metrics\": [\"screenPageViews\", \"activeUsers\"]\n  },\n  {\n    \"name\": \"engagement_report\",\n    \"dimensions\": [\"date\"],\n    \"metrics\": [\"engagedSessions\", \"engagementRate\", \"userEngagementDuration\"]\n  }\n]\n```\n",
+      "hidden": false,
+      "sensitive": false,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "end_date",
+      "kind": "date_iso8601",
+      "label": "End Date",
+      "description": "The last record date to sync",
+      "hidden": false,
+      "sensitive": false,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "flattening_enabled",
+      "kind": "boolean",
+      "label": "Flattening Enabled",
+      "description": "'True' to enable schema flattening and automatically expand nested properties.",
+      "hidden": false,
+      "sensitive": false,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "flattening_max_depth",
+      "kind": "integer",
+      "label": "Flattening Max Depth",
+      "description": "The max depth to flatten schemas.",
+      "hidden": false,
+      "sensitive": false,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "stream_map_config",
+      "kind": "object",
+      "label": "Stream Map Config",
+      "description": "User-defined config values to be used within map expressions.",
+      "hidden": false,
+      "sensitive": false,
+      "configured": false,
+      "protected": false
+    },
+    {
+      "name": "stream_maps",
+      "kind": "object",
+      "label": "Stream Maps",
+      "description": "Config object for stream maps capability. For more information check out [Stream Maps](https://sdk.meltano.com/en/latest/stream_maps.html).",
+      "hidden": false,
+      "sensitive": false,
+      "configured": false,
+      "protected": false
+    }
+  ]
+}

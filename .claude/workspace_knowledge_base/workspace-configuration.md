@@ -37,6 +37,7 @@ The workspace's contexts are datasets in `analyze/datasets/`, of two kinds:
 
 ## Plugins
 
+- extractor `tap-google-analytics` (meltanolabs) — `git+https://github.com/MeltanoLabs/tap-google-analytics.git@v0.2.0`
 - file `analyze-dbt-models` (matatika) — `git+https://github.com/Matatika/analyze-dbt-models@v0.4.0`
 - file `files-context-technology-software` (matatika) — `git+https://github.com/meltano/files-context-technology-software.git@v0.1.1`
 - file `files-dbt` (matatika) — `git+https://github.com/Matatika/files-dbt@v1.6.2`
@@ -48,6 +49,14 @@ The workspace's contexts are datasets in `analyze/datasets/`, of two kinds:
 - utility `matatika` (matatika) — `matatika~=1.17.1`
 
 ## Pipelines
+
+### Google Analytics (`google-analytics`)
+
+- **Type:** INGESTION
+- **Schedule:** none
+- **Data components:** `tap-google-analytics--google-analytics` (tap-google-analytics, meltanolabs) → `Google BigQuery` (target-bigquery, matatika)
+- **Timeout:** 3600s
+- **Max retries:** 0
 
 ### Model Lineage (`model-lineage`)
 

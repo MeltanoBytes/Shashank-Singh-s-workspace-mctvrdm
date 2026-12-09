@@ -1,0 +1,8 @@
+version: pipelines/v0.1
+type: INGESTION
+label: Google Analytics
+timeout: 3600
+max_retries: 0
+data_components:
+- tap-google-analytics--google-analytics
+- Google BigQuery

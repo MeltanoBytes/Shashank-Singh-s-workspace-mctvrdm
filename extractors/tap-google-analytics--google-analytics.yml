@@ -1,0 +1,7 @@
+plugins:
+  extractors:
+  - name: tap-google-analytics--google-analytics
+    inherit_from: tap-google-analytics
+    annotations:
+      meltano-cloud:
+        ingestion: google-analytics
