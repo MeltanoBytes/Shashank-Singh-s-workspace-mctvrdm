@@ -16,8 +16,8 @@ recorded here.
 - **Workspace ID:** `27ecb0a1-910a-429c-b39e-21857a3184e1`
 - **Meltano version:** V4_2
 - **Default environment:** dev
-- **Default data store:** Warehouse
-- **State data store:** Warehouse
+- **Default data store:** Google BigQuery
+- **State data store:** Google BigQuery
 
 ## Organisation
 
