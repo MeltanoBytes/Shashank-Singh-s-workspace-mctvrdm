@@ -32,6 +32,7 @@ The workspace's contexts are datasets in `analyze/datasets/`, of two kinds:
 
 ## Data stores
 
+- `Google BigQuery` (target-bigquery, matatika)
 - `Warehouse` (target-postgres, matatika)
 
 ## Plugins
@@ -40,6 +41,7 @@ The workspace's contexts are datasets in `analyze/datasets/`, of two kinds:
 - file `files-context-technology-software` (matatika) — `git+https://github.com/meltano/files-context-technology-software.git@v0.1.1`
 - file `files-dbt` (matatika) — `git+https://github.com/Matatika/files-dbt@v1.6.2`
 - file `files-melty-ai` (matatika) — `git+https://github.com/meltano/files-melty-ai.git@v0.2.4`
+- loader `target-bigquery` (matatika) — `git+https://github.com/Matatika/target-bigquery.git@v1.1.3`
 - loader `target-postgres` (matatika) — `git+https://github.com/Matatika/pipelinewise-target-postgres.git@v0.2.2`
 - transformer `dbt` (dbt-labs) — `dbt-core~=1.7.0 dbt-postgres~=1.7.0 dbt-snowflake~=1.7.0 dbt-bigquery~=1.7.0 dbt-sqlserver~=1.7.0 dbt-clickhouse~=1.7.0 dbt-duckdb~=1.7.0 dbt-databricks~=1.7.0 duckdb==1.5.5`
 - utility `dbt-artifacts` (matatika) — `git+https://github.com/Matatika/dbt-artifacts-ext.git@v0.1.0`
